@@ -1,0 +1,78 @@
+Request example
+https://5sim.net/v1/user/buy/activation/$country/$operator/$product
+
+Headers 头
+Authorization: Bearer $token
+授权：不记名$token
+Accept: application/json 接受:application / json
+Response example
+{
+  "id":11631253,
+  "phone":"+447350690992",
+  "operator":"vodafone",
+  "product":"facebook",
+  "price":21,
+  "status":"PENDING",
+  "expires":"2018-10-13T08:28:38.809469028Z",
+  "sms":null,
+  "created_at":"2018-10-13T08:13:38.809469028Z",
+  "forwarding":false,
+  "forwarding_number":"",
+  "country":"england"
+}
+
+Request example
+https://5sim.net/v1/user/cancel/$id
+
+Headers 头
+Authorization: Bearer $token
+授权：不记名$token
+Accept: application/json 接受:application / json
+Response example
+{
+  "id": 11631253,
+  "created_at": "2018-10-13T08:13:38.809469028Z",
+  "phone": "+447350690992",
+  "product": "facebook",
+  "price": 21,
+  "status": "CANCELED",
+  "expires": "2018-10-13T08:28:38.809469028Z",
+  "sms": [
+      {
+        "created_at":"2018-10-13T08:20:38.809469028Z",
+        "date":"2018-10-13T08:19:38Z",
+        "sender":"Facebook",
+        "text":"Facebook: 09363 - use this code to reclaim your suspended profile.",
+        "code":"09363"
+      }
+  ],
+  "forwarding": false,
+  "forwarding_number": "",
+  "country":"england"
+}
+https://5sim.net/v1/user/orders?category=$category
+Request example 
+curl "https://5sim.net/v1/user/orders?category=hosting&limit=15&offset=0&order=id&reverse=true" \
+  -H "Authorization: Bearer $token" \
+  -H "Accept: application/json"
+Response example
+{
+  "Data": [
+    {
+      "id":53533933,
+      "phone":"+447350690992",
+      "operator":"vodafone",
+      "product":"facebook",
+      "price":2,
+      "status":"BANNED",
+      "expires":"2020-06-28T16:32:43.307041Z",
+      "sms":[],
+      "created_at":"2020-06-28T16:17:43.307041Z",
+      "country":"england"
+    }
+  ],
+  "ProductNames":[],
+  "Statuses":[],
+  "Total":3
+}
+
