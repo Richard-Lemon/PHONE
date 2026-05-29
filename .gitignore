@@ -1,1 +1,23 @@
 node_modules/
+dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.history/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
