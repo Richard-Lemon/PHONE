@@ -5,6 +5,12 @@
 
 const BASE_URL = '/api/v1'
 
+function validateToken(token) {
+    if (typeof token !== 'string' || token.trim().length === 0) {
+        throw new Error('API Token 不能为空')
+    }
+}
+
 /**
  * 购买号码
  * @param {string} token - API Bearer Token
@@ -14,6 +20,8 @@ const BASE_URL = '/api/v1'
  * @returns {Promise<Object>} 订单信息，包含 id, phone, status 等
  */
 export async function buyNumber(token, country, operator, product) {
+    validateToken(token)
+
     const response = await fetch(
         `${BASE_URL}/user/buy/activation/${encodeURIComponent(country)}/${encodeURIComponent(operator)}/${encodeURIComponent(product)}`,
         {
@@ -40,8 +48,15 @@ export async function buyNumber(token, country, operator, product) {
  * @returns {Promise<Object>} 取消后的订单信息
  */
 export async function cancelOrder(token, orderId) {
+    validateToken(token)
+
+    const numericId = Number(orderId)
+    if (!Number.isInteger(numericId) || numericId <= 0) {
+        throw new Error('无效的订单 ID')
+    }
+
     const response = await fetch(
-        `${BASE_URL}/user/cancel/${orderId}`,
+        `${BASE_URL}/user/cancel/${numericId}`,
         {
             method: 'GET',
             headers: {
